@@ -29,28 +29,29 @@ app.use(
     contentSecurityPolicy: false, // Allows flexible cross-origin in dev
   })
 );
-const cors = require('cors');
-
 const allowedOrigins = [
   'http://localhost:3000',
   'http://localhost:5000',
+  'http://127.0.0.1:3000',
   'https://email-assistant-mu-ecru.vercel.app',
-  process.env.CLIENT_URL
+  typeof env !== 'undefined' ? env.CLIENT_URL : process.env.CLIENT_URL
 ].filter(Boolean);
 
-app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin) return callback(null, true);
-    if (allowedOrigins.indexOf(origin) !== -1 || /\.vercel\.app$/.test(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
-}));
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.indexOf(origin) !== -1 || /\.vercel\.app$/.test(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
+  })
+);
 app.use(morgan('dev'));
 app.use(compression());
 app.use(cookieParser());
