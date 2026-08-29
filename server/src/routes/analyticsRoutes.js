@@ -8,5 +8,6 @@ router.use(requireAuth);
 
 router.get('/dashboard', getDashboardAnalytics);
 router.get('/activity', getActivity);
+router.get('/', getActivity);
 
 module.exports = router;

@@ -60,6 +60,7 @@ app.use('/api/emails', emailRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/integrations', integrationRoutes);
 app.use('/api/analytics', analyticsRoutes);
+app.use('/api/activity', analyticsRoutes);
 
 // Error Handling
 app.use(notFoundHandler);
